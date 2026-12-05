@@ -528,5 +528,32 @@ namespace WPFCalculator
                 tbInput.Text = value.ToString();
             }
         }
+
+        /// <summary>
+        /// Генерация случайного числа от 1 до 100
+        /// </summary>
+        private void btnRandom_Click(object sender, RoutedEventArgs e)
+        {
+            if (tbInput.Text == "error")
+            {
+                tbInput.Text = "0";
+                clearOnNextDigit = false;
+                equalsPressed = false;
+            }
+
+            Random rnd = new Random();
+            int randomNumber = rnd.Next(1, 101); // от 1 до 100
+
+            if (clearOnNextDigit || equalsPressed || tbInput.Text == "0")
+            {
+                tbInput.Text = randomNumber.ToString();
+                clearOnNextDigit = false;
+                equalsPressed = false;
+            }
+            else
+            {
+                tbInput.Text = randomNumber.ToString();
+            }
+        }
     }
 }
