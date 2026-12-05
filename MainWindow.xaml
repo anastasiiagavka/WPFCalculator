@@ -28,18 +28,32 @@
         </Grid.RowDefinitions>
 
         <!-- Дисплей -->
-        <TextBox x:Name="tbInput"
-                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5"
-                 Margin="6"
-                 Padding="10"
-                 MinHeight="60"
-                 FontSize="32"
-                 TextAlignment="Right"
-                 VerticalContentAlignment="Center"
-                 IsReadOnly="True"
-                 Background="White"
-                 BorderBrush="#D0D0D0"
-                 BorderThickness="1"/>
+        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" Margin="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="tbExpression"
+                       Grid.Column="0"
+                       Padding="10"
+                       FontSize="32"
+                       VerticalAlignment="Center"
+                       Text="" 
+                       Background="White"/>
+
+            <TextBox x:Name="tbInput"
+                     Grid.Column="1"
+                     Padding="10"
+                     MinHeight="60"
+                     FontSize="32"
+                     TextAlignment="Right"
+                     VerticalContentAlignment="Center"
+                     IsReadOnly="True"
+                     Background="White"
+                     BorderBrush="#D0D0D0"
+                     BorderThickness="1"/>
+        </Grid>
 
         <!-- Ряд 1 -->
         <Button x:Name="btnClear"     Content="C"    Grid.Row="1" Grid.Column="0" Margin="4" FontSize="20" Background="#E8E8E8" BorderBrush="#C8C8C8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnClear_Click"/>

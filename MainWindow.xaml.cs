@@ -18,6 +18,7 @@ namespace WPFCalculator
         {
             InitializeComponent();
             tbInput.Text = "0";
+            tbExpression.Text = "";
         }
 
         /// <summary>
@@ -330,6 +331,7 @@ namespace WPFCalculator
             if (clearOnNextDigit && currentOperation != "")
             {
                 currentOperation = "+";
+                tbExpression.Text = op1.ToString() + "+";
                 return;
             }
 
@@ -341,6 +343,10 @@ namespace WPFCalculator
             op1 = double.Parse(tbInput.Text);
             currentOperation = "+";
             clearOnNextDigit = true;
+
+            tbExpression.Text = op1.ToString() + "+";
+
+            tbInput.Text = "0";
         }
 
         /// <summary>
@@ -356,6 +362,7 @@ namespace WPFCalculator
             if (clearOnNextDigit && currentOperation != "")
             {
                 currentOperation = "-";
+                tbExpression.Text = op1.ToString() + "-";
                 return;
             }
 
@@ -367,6 +374,9 @@ namespace WPFCalculator
             op1 = double.Parse(tbInput.Text);
             currentOperation = "-";
             clearOnNextDigit = true;
+
+            tbExpression.Text = op1.ToString() + "-";
+            tbInput.Text = "0";
         }
 
         /// <summary>
@@ -382,6 +392,7 @@ namespace WPFCalculator
             if (clearOnNextDigit && currentOperation != "")
             {
                 currentOperation = "*";
+                tbExpression.Text = op1.ToString() + "*";
                 return;
             }
 
@@ -393,6 +404,9 @@ namespace WPFCalculator
             op1 = double.Parse(tbInput.Text);
             currentOperation = "*";
             clearOnNextDigit = true;
+
+            tbExpression.Text = op1.ToString() + "*";
+            tbInput.Text = "0";
         }
 
         /// <summary>
@@ -408,6 +422,7 @@ namespace WPFCalculator
             if (clearOnNextDigit && currentOperation != "")
             {
                 currentOperation = "/";
+                tbExpression.Text = op1.ToString() + "/";
                 return;
             }
 
@@ -419,6 +434,9 @@ namespace WPFCalculator
             op1 = double.Parse(tbInput.Text);
             currentOperation = "/";
             clearOnNextDigit = true;
+
+            tbExpression.Text = op1.ToString() + "/";
+            tbInput.Text = "0";
         }
 
         /// <summary>
@@ -456,6 +474,7 @@ namespace WPFCalculator
                 if (op2 == 0)
                 {
                     tbInput.Text = "error";
+                    tbExpression.Text = "";
                     MessageBox.Show("На ноль делить нельзя", "Проверка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
                     currentOperation = "";
                     clearOnNextDigit = false;
@@ -465,6 +484,7 @@ namespace WPFCalculator
                 result = op1 / op2;
             }
 
+            tbExpression.Text = "";
             tbInput.Text = result.ToString();
             currentOperation = "";
             clearOnNextDigit = true;
@@ -477,6 +497,7 @@ namespace WPFCalculator
         private void btnClear_Click(object sender, RoutedEventArgs e)
         {
             tbInput.Text = "0";
+            tbExpression.Text = "";
             op1 = 0;
             currentOperation = "";
             clearOnNextDigit = false;
