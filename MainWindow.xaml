@@ -60,28 +60,28 @@
         <Button x:Name="btnBackspace" Content="←"    Grid.Row="1" Grid.Column="1" Margin="4" FontSize="20" Background="#E8E8E8" BorderBrush="#C8C8C8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnBackspace_Click"/>
         <Button x:Name="btnSign"      Content="+/-"  Grid.Row="1" Grid.Column="2" Margin="4" FontSize="20" Background="#E8E8E8" BorderBrush="#C8C8C8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnSign_Click"/>
         <Button x:Name="btnRandom"    Content="Rnd"  Grid.Row="1" Grid.Column="3" Margin="4" FontSize="20" Background="#E8E8E8" BorderBrush="#C8C8C8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnRandom_Click"/>
-        <Button x:Name="btnAdd"       Content="+"    Grid.Row="1" Grid.Column="4" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnAdd_Click_1"/>
+        <Button x:Name="btnAdd"       Content="+"    Grid.Row="1" Grid.Column="4" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="Operation_Click"/>
 
         <!-- Ряд 2 -->
-        <Button x:Name="btn7" Content="7" Grid.Row="2" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn7_Click"/>
-        <Button x:Name="btn8" Content="8" Grid.Row="2" Grid.Column="1" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn8_Click"/>
-        <Button x:Name="btn9" Content="9" Grid.Row="2" Grid.Column="2" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn9_Click"/>
-        <Button x:Name="btnSub" Content="−" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnSub_Click"/>
+        <Button x:Name="btn7" Content="7" Grid.Row="2" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btn8" Content="8" Grid.Row="2" Grid.Column="1" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btn9" Content="9" Grid.Row="2" Grid.Column="2" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btnSub" Content="−" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="Operation_Click"/>
 
         <!-- Ряд 3 -->
-        <Button x:Name="btn4" Content="4" Grid.Row="3" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn4_Click"/>
-        <Button x:Name="btn5" Content="5" Grid.Row="3" Grid.Column="1" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn5_Click"/>
-        <Button x:Name="btn6" Content="6" Grid.Row="3" Grid.Column="2" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn6_Click"/>
-        <Button x:Name="btnMul" Content="×" Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="2" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnMul_Click"/>
+        <Button x:Name="btn4" Content="4" Grid.Row="3" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btn5" Content="5" Grid.Row="3" Grid.Column="1" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btn6" Content="6" Grid.Row="3" Grid.Column="2" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btnMul" Content="×" Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="2" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="Operation_Click"/>
 
         <!-- Ряд 4 -->
-        <Button x:Name="btn1" Content="1" Grid.Row="4" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn1_Click"/>
-        <Button x:Name="btn2" Content="2" Grid.Row="4" Grid.Column="1" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn2_Click"/>
-        <Button x:Name="btn3" Content="3" Grid.Row="4" Grid.Column="2" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn3_Click"/>
-        <Button x:Name="btnDiv" Content="÷" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnDiv_Click"/>
+        <Button x:Name="btn1" Content="1" Grid.Row="4" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btn2" Content="2" Grid.Row="4" Grid.Column="1" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btn3" Content="3" Grid.Row="4" Grid.Column="2" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
+        <Button x:Name="btnDiv" Content="÷" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Margin="4" FontSize="20" Background="#DCE6F5" BorderBrush="#B8CCE8" BorderThickness="1" HorizontalContentAlignment="Center" Click="Operation_Click"/>
 
         <!-- Ряд 5 -->
-        <Button x:Name="btn0" Content="0" Grid.Row="5" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btn0_Click"/>
+        <Button x:Name="btn0" Content="0" Grid.Row="5" Grid.Column="0" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="Digit_Click"/>
         <Button x:Name="btnDot" Content="," Grid.Row="5" Grid.Column="1" Margin="4" FontSize="20" Background="#FFFFFF" BorderBrush="#D0D0D0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnDot_Click"/>
         <Button x:Name="btnEquals" Content="=" Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="3" Margin="4" FontSize="22" FontWeight="SemiBold" Background="#4C8BF5" Foreground="White" BorderBrush="#3A78E0" BorderThickness="1" HorizontalContentAlignment="Center" Click="btnEquals_Click"/>
     </Grid>

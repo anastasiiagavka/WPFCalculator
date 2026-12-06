@@ -22,47 +22,24 @@ namespace WPFCalculator
         }
 
         /// <summary>
-        /// Ввод цифры 0
+        /// Обрабатывает нажатие любой цифровой кнопки.
+        /// Номер цифры берётся из Content нажатой кнопки.
         /// </summary>
-        private void btn0_Click(object sender, RoutedEventArgs e)
+        private void Digit_Click(object sender, RoutedEventArgs e)
         {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "0";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "0";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "0";
-                }
-            }
+            Button btn = (Button)sender;
+            string digit = btn.Content.ToString();
+            AddDigit(digit);
         }
 
         /// <summary>
-        /// Ввод цифры 1
+        /// Добавляет цифру в правую часть дисплея
         /// </summary>
-        private void btn1_Click(object sender, RoutedEventArgs e)
+        private void AddDigit(string digit)
         {
-            if (tbInput.Text == "error")
+            if (tbInput.Text == "error" || clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
             {
-                tbInput.Text = "1";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "1";
+                tbInput.Text = digit;
                 clearOnNextDigit = false;
                 equalsPressed = false;
             }
@@ -70,223 +47,7 @@ namespace WPFCalculator
             {
                 if (tbInput.Text.Length < 15)
                 {
-                    tbInput.Text += "1";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 2
-        /// </summary>
-        private void btn2_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "2";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "2";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "2";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 3
-        /// </summary>
-        private void btn3_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "3";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "3";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "3";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 4
-        /// </summary>
-        private void btn4_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "4";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "4";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "4";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 5
-        /// </summary>
-        private void btn5_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "5";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "5";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "5";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 6
-        /// </summary>
-        private void btn6_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "6";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "6";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "6";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 7
-        /// </summary>
-        private void btn7_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "7";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "7";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "7";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 8
-        /// </summary>
-        private void btn8_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "8";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "8";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "8";
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ввод цифры 9
-        /// </summary>
-        private void btn9_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "9";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-            if (clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
-            {
-                tbInput.Text = "9";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
-            else
-            {
-                if (tbInput.Text.Length < 15)
-                {
-                    tbInput.Text += "9";
+                    tbInput.Text += digit;
                 }
             }
         }
@@ -296,15 +57,7 @@ namespace WPFCalculator
         /// </summary>
         private void btnDot_Click(object sender, RoutedEventArgs e)
         {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "0,";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-                return;
-            }
-
-            if (clearOnNextDigit || equalsPressed)
+            if (tbInput.Text == "error" || clearOnNextDigit || equalsPressed)
             {
                 tbInput.Text = "0,";
                 clearOnNextDigit = false;
@@ -319,19 +72,36 @@ namespace WPFCalculator
         }
 
         /// <summary>
-        /// Сложение
+        /// Обрабатывает нажатие любой операции (+, −, ×, ÷).
+        /// Символ берётся из Content и переводится в математический.
         /// </summary>
-        private void btnAdd_Click_1(object sender, RoutedEventArgs e)
+        private void Operation_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = (Button)sender;
+            string op = btn.Content.ToString();
+
+            if (op == "−") op = "-";
+            else if (op == "×") op = "*";
+            else if (op == "÷") op = "/";
+
+            SetOperation(op);
+        }
+
+        /// <summary>
+        /// Запоминает первое число и операцию, обновляет левую часть дисплея.
+        /// </summary>
+        private void SetOperation(string operation)
         {
             if (tbInput.Text == "error")
             {
                 return;
             }
 
+            // Если операция уже выбрана и второе число ещё не введено, меняем операцию
             if (clearOnNextDigit && currentOperation != "")
             {
-                currentOperation = "+";
-                tbExpression.Text = op1.ToString() + "+";
+                currentOperation = operation;
+                tbExpression.Text = op1.ToString() + operation;
                 return;
             }
 
@@ -341,115 +111,21 @@ namespace WPFCalculator
             }
 
             op1 = double.Parse(tbInput.Text);
-            currentOperation = "+";
+            currentOperation = operation;
             clearOnNextDigit = true;
 
-            tbExpression.Text = op1.ToString() + "+";
-
+            tbExpression.Text = op1.ToString() + operation;
             tbInput.Text = "0";
         }
 
         /// <summary>
-        /// Разность
+        /// Равно
         /// </summary>
-        private void btnSub_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                return;
-            }
-
-            if (clearOnNextDigit && currentOperation != "")
-            {
-                currentOperation = "-";
-                tbExpression.Text = op1.ToString() + "-";
-                return;
-            }
-
-            if (equalsPressed)
-            {
-                equalsPressed = false;
-            }
-
-            op1 = double.Parse(tbInput.Text);
-            currentOperation = "-";
-            clearOnNextDigit = true;
-
-            tbExpression.Text = op1.ToString() + "-";
-            tbInput.Text = "0";
-        }
-
-        /// <summary>
-        /// Умножение
-        /// </summary>
-        private void btnMul_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                return;
-            }
-
-            if (clearOnNextDigit && currentOperation != "")
-            {
-                currentOperation = "*";
-                tbExpression.Text = op1.ToString() + "*";
-                return;
-            }
-
-            if (equalsPressed)
-            {
-                equalsPressed = false;
-            }
-
-            op1 = double.Parse(tbInput.Text);
-            currentOperation = "*";
-            clearOnNextDigit = true;
-
-            tbExpression.Text = op1.ToString() + "*";
-            tbInput.Text = "0";
-        }
-
-        /// <summary>
-        /// Деление
-        /// </summary>
-        private void btnDiv_Click(object sender, RoutedEventArgs e)
-        {
-            if (tbInput.Text == "error")
-            {
-                return;
-            }
-
-            if (clearOnNextDigit && currentOperation != "")
-            {
-                currentOperation = "/";
-                tbExpression.Text = op1.ToString() + "/";
-                return;
-            }
-
-            if (equalsPressed)
-            {
-                equalsPressed = false;
-            }
-
-            op1 = double.Parse(tbInput.Text);
-            currentOperation = "/";
-            clearOnNextDigit = true;
-
-            tbExpression.Text = op1.ToString() + "/";
-            tbInput.Text = "0";
-        }
-
-        /// <summary>
-        /// Равно — вычисление результата
-        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnEquals_Click(object sender, RoutedEventArgs e)
         {
-            if (tbInput.Text == "error")
-            {
-                return;
-            }
-
-            if (currentOperation == "")
+            if (tbInput.Text == "error" || currentOperation == "")
             {
                 return;
             }
@@ -492,8 +168,10 @@ namespace WPFCalculator
         }
 
         /// <summary>
-        /// Очистка "C"
+        /// Управление
         /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnClear_Click(object sender, RoutedEventArgs e)
         {
             tbInput.Text = "0";
@@ -504,9 +182,6 @@ namespace WPFCalculator
             equalsPressed = false;
         }
 
-        /// <summary>
-        /// Удаление последнего символа "←"
-        /// </summary>
         private void btnBackspace_Click(object sender, RoutedEventArgs e)
         {
             if (tbInput.Text == "error")
@@ -531,9 +206,6 @@ namespace WPFCalculator
             }
         }
 
-        /// <summary>
-        /// Смена знака "+/-"
-        /// </summary>
         private void btnSign_Click(object sender, RoutedEventArgs e)
         {
             double value;
@@ -551,21 +223,15 @@ namespace WPFCalculator
         }
 
         /// <summary>
-        /// Генерация случайного числа от 1 до 100
+        /// Рандом
         /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnRandom_Click(object sender, RoutedEventArgs e)
         {
-            if (tbInput.Text == "error")
-            {
-                tbInput.Text = "0";
-                clearOnNextDigit = false;
-                equalsPressed = false;
-            }
+            int randomNumber = new Random().Next(1, 101);
 
-            Random rnd = new Random();
-            int randomNumber = rnd.Next(1, 101); // от 1 до 100
-
-            if (clearOnNextDigit || equalsPressed || tbInput.Text == "0")
+            if (tbInput.Text == "error" || clearOnNextDigit || equalsPressed || tbInput.Text == "0")
             {
                 tbInput.Text = randomNumber.ToString();
                 clearOnNextDigit = false;
