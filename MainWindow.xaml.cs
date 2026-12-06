@@ -13,18 +13,22 @@ namespace WPFCalculator
         private string currentOperation = "";
         private bool clearOnNextDigit = false;
         private bool equalsPressed = false;
+        private double memoryValue = 0;
 
         public MainWindow()
         {
             InitializeComponent();
             tbInput.Text = "0";
             tbExpression.Text = "";
+            tbMemoryIndicator.Text = "";
+            tbMemoryValue.Text = "";
         }
 
         /// <summary>
-        /// Обрабатывает нажатие любой цифровой кнопки.
-        /// Номер цифры берётся из Content нажатой кнопки.
+        /// Цифры
         /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Digit_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
@@ -32,9 +36,6 @@ namespace WPFCalculator
             AddDigit(digit);
         }
 
-        /// <summary>
-        /// Добавляет цифру в правую часть дисплея
-        /// </summary>
         private void AddDigit(string digit)
         {
             if (tbInput.Text == "error" || clearOnNextDigit || tbInput.Text == "0" || equalsPressed)
@@ -52,9 +53,6 @@ namespace WPFCalculator
             }
         }
 
-        /// <summary>
-        /// Ввод запятой
-        /// </summary>
         private void btnDot_Click(object sender, RoutedEventArgs e)
         {
             if (tbInput.Text == "error" || clearOnNextDigit || equalsPressed)
@@ -72,10 +70,11 @@ namespace WPFCalculator
         }
 
         /// <summary>
-        /// Обрабатывает нажатие любой операции (+, −, ×, ÷).
-        /// Символ берётся из Content и переводится в математический.
+        /// Операции
         /// </summary>
-        private void Operation_Click(object sender, RoutedEventArgs e)
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+         void Operation_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
             string op = btn.Content.ToString();
@@ -87,17 +86,10 @@ namespace WPFCalculator
             SetOperation(op);
         }
 
-        /// <summary>
-        /// Запоминает первое число и операцию, обновляет левую часть дисплея.
-        /// </summary>
         private void SetOperation(string operation)
         {
-            if (tbInput.Text == "error")
-            {
-                return;
-            }
+            if (tbInput.Text == "error") return;
 
-            // Если операция уже выбрана и второе число ещё не введено, меняем операцию
             if (clearOnNextDigit && currentOperation != "")
             {
                 currentOperation = operation;
@@ -105,10 +97,7 @@ namespace WPFCalculator
                 return;
             }
 
-            if (equalsPressed)
-            {
-                equalsPressed = false;
-            }
+            if (equalsPressed) equalsPressed = false;
 
             op1 = double.Parse(tbInput.Text);
             currentOperation = operation;
@@ -125,26 +114,14 @@ namespace WPFCalculator
         /// <param name="e"></param>
         private void btnEquals_Click(object sender, RoutedEventArgs e)
         {
-            if (tbInput.Text == "error" || currentOperation == "")
-            {
-                return;
-            }
+            if (tbInput.Text == "error" || currentOperation == "") return;
 
             double op2 = double.Parse(tbInput.Text);
             double result = 0;
 
-            if (currentOperation == "+")
-            {
-                result = op1 + op2;
-            }
-            else if (currentOperation == "-")
-            {
-                result = op1 - op2;
-            }
-            else if (currentOperation == "*")
-            {
-                result = op1 * op2;
-            }
+            if (currentOperation == "+") result = op1 + op2;
+            else if (currentOperation == "-") result = op1 - op2;
+            else if (currentOperation == "*") result = op1 * op2;
             else if (currentOperation == "/")
             {
                 if (op2 == 0)
@@ -191,29 +168,18 @@ namespace WPFCalculator
                 return;
             }
 
-            if (clearOnNextDigit || equalsPressed)
-            {
-                return;
-            }
+            if (clearOnNextDigit || equalsPressed) return;
 
             if (tbInput.Text.Length > 1)
-            {
                 tbInput.Text = tbInput.Text.Substring(0, tbInput.Text.Length - 1);
-            }
             else
-            {
                 tbInput.Text = "0";
-            }
         }
 
         private void btnSign_Click(object sender, RoutedEventArgs e)
         {
             double value;
-
-            if (tbInput.Text == "error")
-            {
-                return;
-            }
+            if (tbInput.Text == "error") return;
 
             if (double.TryParse(tbInput.Text, out value))
             {
@@ -240,6 +206,56 @@ namespace WPFCalculator
             else
             {
                 tbInput.Text = randomNumber.ToString();
+            }
+        }
+
+        /// <summary>
+        /// Память
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void Memory_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = (Button)sender;
+            string action = btn.Content.ToString();
+
+            if (action == "M−") action = "M-";
+
+            if (action == "MS")
+            {
+                if (tbInput.Text == "error") return;
+                memoryValue = double.Parse(tbInput.Text);
+                tbMemoryIndicator.Text = "M";
+                tbMemoryValue.Text = memoryValue.ToString();
+                equalsPressed = true;
+            }
+            else if (action == "MC")
+            {
+                memoryValue = 0;
+                tbMemoryIndicator.Text = "";
+                tbMemoryValue.Text = "";
+            }
+            else if (action == "MR")
+            {
+                tbInput.Text = memoryValue.ToString();
+                clearOnNextDigit = false;
+                equalsPressed = false;
+            }
+            else if (action == "M+")
+            {
+                if (tbInput.Text == "error") return;
+                memoryValue += double.Parse(tbInput.Text);
+                tbMemoryIndicator.Text = "M";
+                tbMemoryValue.Text = memoryValue.ToString();
+                equalsPressed = true;
+            }
+            else if (action == "M-")
+            {
+                if (tbInput.Text == "error") return;
+                memoryValue -= double.Parse(tbInput.Text);
+                tbMemoryIndicator.Text = "M";
+                tbMemoryValue.Text = memoryValue.ToString();
+                equalsPressed = true;
             }
         }
     }
